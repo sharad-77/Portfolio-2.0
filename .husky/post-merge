@@ -1,0 +1,12 @@
+# Auto-install dependencies after pulling/merging if lockfile changed
+echo "📦 Checking for dependency changes..."
+
+CHANGED_FILES="$(git diff-tree -r --name-only --no-commit-id ORIG_HEAD HEAD)"
+
+if echo "$CHANGED_FILES" | grep -qE "package.json|bun.lock|package-lock.json|yarn.lock"; then
+  echo "📦 Dependencies changed! Running install..."
+  bun install
+  echo "✅ Dependencies updated."
+else
+  echo "✅ No dependency changes detected."
+fi

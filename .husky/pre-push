@@ -1,0 +1,27 @@
+echo "🔍 Running pre-push checks..."
+
+# Type checking
+echo "📘 Running TypeScript type check..."
+npx tsc --noEmit
+if [ $? -ne 0 ]; then
+  echo "❌ TypeScript type check failed. Push aborted."
+  exit 1
+fi
+
+# Full ESLint check (not just staged files)
+echo "🧹 Running ESLint on entire project..."
+npx eslint .
+if [ $? -ne 0 ]; then
+  echo "❌ ESLint check failed. Push aborted."
+  exit 1
+fi
+
+# Build check to ensure project compiles
+echo "🏗️  Running build check..."
+npx next build
+if [ $? -ne 0 ]; then
+  echo "❌ Build failed. Push aborted."
+  exit 1
+fi
+
+echo "✅ All pre-push checks passed!"
