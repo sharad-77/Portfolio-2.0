@@ -2,40 +2,43 @@ import type { Project } from "@/types";
 
 const PROJECTS: Project[] = [
   {
-    id: "eventmesh",
-    title: "EventMesh",
+    id: "turbo-doc",
+    title: "Turbo-Doc",
     description:
-      "Event-driven microservices platform built with Go and Apache Kafka. Implements saga pattern for distributed transactions, dead-letter queues for fault tolerance, and a custom schema registry for message validation.",
-    href: "https://github.com/sharad-77",
-    technologies: ["Go", "Kafka", "Docker", "PostgreSQL", "gRPC"],
+      "SaaS platform for complex document processing and format conversion. Utilizes Monorepo architecture and Worker Threads.",
+    href: "https://github.com/sharad-77/Turbo-Doc",
+    technologies: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Node",
+      "Prisma",
+      "Turborepo",
+      "EC2",
+      "S3",
+    ],
     isFeatured: true,
+    image: "/images/Turbo-Doc.png",
   },
   {
-    id: "distrocache",
-    title: "DistroCache",
+    id: "portfolio-website",
+    title: "Portfolio",
     description:
-      "Distributed in-memory caching layer with consistent hashing for node routing. Implements LRU eviction, replication factor config, and a gossip-based failure detection protocol for high availability.",
-    href: "https://github.com/sharad-77",
-    technologies: ["Go", "Redis", "Docker", "Kubernetes"],
+      "Performant personal portfolio featuring smooth animations and type-safe architecture.",
+    href: "https://github.com/sharad-77/Portfolio",
+    technologies: ["React", "TypeScript", "Framer Motion", "Tailwind CSS", "EmailJS"],
     isFeatured: true,
+    image: "/images/Portfolio.png",
   },
   {
-    id: "api-gateway",
-    title: "µGateway",
+    id: "skillbridge",
+    title: "SkillBridge",
     description:
-      "Lightweight API gateway with request routing, rate limiting (token bucket algorithm), JWT auth middleware, and structured logging. Built as a reverse proxy in front of internal microservices.",
-    href: "https://github.com/sharad-77",
-    technologies: ["Go", "Docker", "Redis", "Nginx"],
+      "Collaborative learning platform for exchanging skills, collaborating on projects, and tracking certifications.",
+    href: "https://github.com/sharad-77/Skill-Bridge-Web",
+    technologies: ["React", "Express.js", "MongoDB", "Zustand", "Tailwind CSS", "Cloudinary"],
     isFeatured: false,
-  },
-  {
-    id: "portfolio",
-    title: "Portfolio 2.0",
-    description:
-      "This site — a performant personal portfolio built with Next.js 16, React 19, TypeScript, and Tailwind CSS 4. Features dual-theme, command palette, smooth animations, and a 100 Lighthouse score.",
-    href: "https://github.com/sharad-77/Portfolio-2.0",
-    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Motion"],
-    isFeatured: false,
+    image: "/images/Skill-Bridge.png",
   },
 ];
 

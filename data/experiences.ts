@@ -1,53 +1,61 @@
 import type { Experience } from "@/types";
 
-// All icon URLs sourced from https://svgl.app/
 const EXPERIENCES: Experience[] = [
   {
     id: "bitnet-infotech",
-    company: "BitNet Infotech",
-    role: "Software Engineer Trainee",
-    period: "Jan 25 – Present",
-    periodFull: "January 2025 – Present",
+    company: "BitNet InfoTech",
+    role: "Full Stack Trainee",
+    period: "01/2026 - Present",
+    periodFull: "Feb 2026 - Present",
     location: "India (On-Site)",
     locationShort: "India",
     isCurrent: true,
     technologies: [
       {
-        name: "Go",
-        iconUrl: "https://svgl.app/library/golang.svg",
+        name: "React.js",
+        iconUrl:
+          "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg",
       },
+      { name: "Redux", iconUrl: "https://svgl.app/library/redux.svg" },
+      { name: "TanStack", iconUrl: "https://svgl.app/library/reactquery.svg" },
+      { name: "Node.js", iconUrl: "https://svgl.app/library/nodejs.svg" },
+      { name: "PostgreSQL", iconUrl: "https://svgl.app/library/postgresql.svg" },
+      { name: "Redis", iconUrl: "https://svgl.app/library/redis.svg" },
+      { name: "Docker", iconUrl: "https://svgl.app/library/docker.svg" },
       {
-        name: "Docker",
-        iconUrl: "https://svgl.app/library/docker.svg",
+        name: "AWS",
+        iconUrl:
+          "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg",
       },
-      {
-        name: "PostgreSQL",
-        iconUrl: "https://svgl.app/library/postgresql.svg",
-      },
-      {
-        name: "Redis",
-        iconUrl: "https://svgl.app/library/redis.svg",
-      },
-      {
-        name: "Kubernetes",
-        iconUrl: "https://svgl.app/library/kubernetes.svg",
-      },
-      {
-        name: "Git",
-        iconUrl: "https://svgl.app/library/git.svg",
-      },
-      {
-        name: "TypeScript",
-        iconUrl: "https://svgl.app/library/typescript.svg",
-      },
+      { name: "Sentry", iconUrl: "https://svgl.app/library/sentry.svg" },
     ],
     highlights: [
-      "Architected and implemented microservices communication backbone using gRPC and Protocol Buffers, reducing inter-service latency by 40%.",
-      "Designed and deployed an event-driven pipeline with Apache Kafka handling 50k+ messages/day for real-time data ingestion workflows.",
-      "Containerized 8 backend services using Docker and orchestrated deployments with Kubernetes, enabling zero-downtime rolling updates.",
-      "Contributed to a distributed caching layer backed by Redis Cluster, improving API response times from ~300ms to ~40ms on hot paths.",
-      "Implemented JWT-based authentication and RBAC middleware in Go, securing all internal microservice endpoints.",
-      "Set up CI/CD pipelines with GitHub Actions, automating build, test, and deployment stages across staging and production environments.",
+      "Managing a fullstack microservice architecture project using React.js for the frontend and Node.js for the backend.",
+      "Integrated PostgreSQL as the primary database alongside Redis for efficient caching.",
+      "Containerized applications using Docker and deployed services on AWS (EC2, S3).",
+      "Implemented state management and routing using Redux Toolkit, TanStack Query, and React Router.",
+      "Utilized Sentry for real-time error tracking and performance monitoring.",
+    ],
+  },
+  {
+    id: "tech-rover",
+    company: "Tech-Rover",
+    role: "Frontend Developer Intern",
+    period: "12/2023 - 01/2024",
+    periodFull: "Dec 2023 - Jan 2024",
+    location: "India (On-Site)",
+    locationShort: "India",
+    isCurrent: false,
+    technologies: [
+      { name: "HTML5", iconUrl: "https://svgl.app/library/html5.svg" },
+      { name: "CSS3", iconUrl: "https://svgl.app/library/css.svg" },
+      { name: "JavaScript", iconUrl: "https://svgl.app/library/javascript.svg" },
+      { name: "Figma", iconUrl: "https://svgl.app/library/figma.svg" },
+    ],
+    highlights: [
+      "Developed responsive, mobile-first user interfaces using HTML5, CSS3, and JavaScript.",
+      "Translated Figma prototypes into pixel-perfect, interactive frontend components.",
+      "Optimized frontend code for performance, improving page load times and overall user experience.",
     ],
   },
 ];

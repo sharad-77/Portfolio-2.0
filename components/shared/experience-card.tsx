@@ -25,23 +25,25 @@ export function ExperienceCard({ experience, layout, className }: ExperienceCard
     <div className={cn(experienceCardVariants({ layout }), className)}>
       <div className="flex flex-col gap-0.5">
         {/* Company + status */}
-        <div className="flex items-center gap-2">
-          <span className="text-foreground text-sm font-semibold">{experience.company}</span>
-          {experience.isCurrent && <StatusBadge />}
+        <div className="flex items-center gap-1 sm:gap-2">
+          <span className="text-foreground text-sm font-bold sm:text-lg">{experience.company}</span>
+          {experience.isCurrent && <StatusBadge size="small" />}
         </div>
         {/* Role */}
-        <span className="text-muted-foreground text-xs">{experience.role}</span>
+        <span className="text-muted-foreground text-xs sm:text-sm">{experience.role}</span>
       </div>
 
       {/* Period + location */}
       <div
         className={cn(
-          "mt-1 flex shrink-0 flex-col items-start sm:mt-0",
+          "mt-1 flex shrink-0 flex-col items-end sm:mt-0",
           layout === "default" && "text-right sm:items-end"
         )}
       >
-        <span className="text-muted-foreground font-mono text-[11px]">{experience.periodFull}</span>
-        <span className="text-muted-foreground/70 font-mono text-[11px]">
+        <span className="text-muted-foreground font-mono text-[10px] sm:text-[12px]">
+          {experience.periodFull}
+        </span>
+        <span className="text-muted-foreground/70 font-mono text-[10px] sm:text-[12px]">
           {experience.location}
         </span>
       </div>

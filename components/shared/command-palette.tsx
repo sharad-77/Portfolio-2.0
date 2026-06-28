@@ -1,10 +1,5 @@
 "use client";
 
-import { GithubDark } from "@/components/ui/svgs/githubDark";
-import { GithubLight } from "@/components/ui/svgs/githubLight";
-import { InstagramIcon } from "@/components/ui/svgs/instagramIcon";
-import { Linkedin } from "@/components/ui/svgs/linkedin";
-import { Twitter } from "@/components/ui/svgs/twitter";
 import {
   CommandDialog,
   CommandEmpty,
@@ -14,7 +9,20 @@ import {
   CommandList,
 } from "@/components/ui/command";
 import { useTheme } from "@/hooks/use-theme";
-import { ArrowUpRight, Briefcase, Code, FileText, Home, Mail, Moon, Sun } from "lucide-react";
+import {
+  ArrowUpRight,
+  Briefcase,
+  Code,
+  FileText,
+  House,
+  Envelope,
+  Moon,
+  Sun,
+  GithubLogo,
+  LinkedinLogo,
+  TwitterLogo,
+  InstagramLogo,
+} from "@phosphor-icons/react";
 import { useRouter } from "next/navigation";
 import { useCallback } from "react";
 
@@ -32,7 +40,7 @@ function CommandPalette({ isOpen, onClose, setIsOpen }: CommandPaletteProps) {
     {
       id: "home",
       label: "Home",
-      icon: <Home className="mr-2 size-4" />,
+      icon: <House className="mr-2 size-4" />,
       action: () => router.push("/"),
     },
     {
@@ -59,40 +67,35 @@ function CommandPalette({ isOpen, onClose, setIsOpen }: CommandPaletteProps) {
     {
       id: "github",
       label: "GitHub",
-      icon: (
-        <>
-          <GithubLight className="mr-2 size-4 dark:hidden" />
-          <GithubDark className="mr-2 hidden size-4 dark:block" />
-        </>
-      ),
+      icon: <GithubLogo className="mr-2 size-4" />,
       action: () => window.open("https://github.com/sharad-77", "_blank"),
       external: true,
     },
     {
       id: "linkedin",
       label: "LinkedIn",
-      icon: <Linkedin className="mr-2 size-4" />,
+      icon: <LinkedinLogo className="mr-2 size-4" />,
       action: () => window.open("https://www.linkedin.com/in/chavda-sharad-46b7a02a8/", "_blank"),
       external: true,
     },
     {
       id: "twitter",
       label: "Twitter / X",
-      icon: <Twitter className="mr-2 size-4" />,
+      icon: <TwitterLogo className="mr-2 size-4" />,
       action: () => window.open("https://x.com/Devxsharad77", "_blank"),
       external: true,
     },
     {
       id: "instagram",
       label: "Instagram",
-      icon: <InstagramIcon className="mr-2 size-4" />,
+      icon: <InstagramLogo className="mr-2 size-4" />,
       action: () => window.open("https://www.instagram.com/sharad_77__/", "_blank"),
       external: true,
     },
     {
       id: "email",
       label: "Send Email",
-      icon: <Mail className="mr-2 size-4" />,
+      icon: <Envelope className="mr-2 size-4" />,
       action: () => window.open("mailto:chavdasharad77@gmail.com", "_blank"),
       external: true,
     },

@@ -5,6 +5,7 @@ type Project = {
   href: string;
   technologies: string[];
   isFeatured?: boolean;
+  image?: string;
 };
 
 export type { Project };

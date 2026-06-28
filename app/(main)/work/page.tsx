@@ -1,8 +1,8 @@
 import { FadeIn } from "@/components/animations/fade-in";
-import { QuoteSection } from "@/app/(main)/home/sections";
+import { QuoteSection } from "@/components/sections/home";
 import { EXPERIENCES } from "@/data/experiences";
 import type { Metadata } from "next";
-import { WorkEntry } from "./sections/work-entry";
+import { WorkEntry } from "@/components/sections/work/work-entry";
 
 export const metadata: Metadata = {
   title: "Work Experience — Chavda Sharad",
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function WorkPage() {
   return (
     <div className="flex flex-col">
-      <FadeIn className="py-8">
+      <FadeIn className="py-2 sm:py-8">
         <h1 className="text-foreground text-2xl font-bold tracking-tight">Work Experience</h1>
         <p className="text-muted-foreground mt-1 text-sm">
           My work experiences across different companies and roles.

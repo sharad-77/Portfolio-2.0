@@ -1,8 +1,12 @@
-import { GithubLight } from "@/components/ui/svgs/githubLight";
-import { GithubDark } from "@/components/ui/svgs/githubDark";
-import { Linkedin } from "@/components/ui/svgs/linkedin";
-import { Twitter } from "@/components/ui/svgs/twitter";
-import { InstagramIcon } from "@/components/ui/svgs/instagramIcon";
+"use client";
+
+import {
+  GithubLogo,
+  LinkedinLogo,
+  TwitterLogo,
+  InstagramLogo,
+  Envelope,
+} from "@phosphor-icons/react";
 import { FOOTER_NAV_LINKS } from "@/data/navigation";
 import { SITE_CONFIG } from "@/config/site";
 import Link from "next/link";
@@ -12,15 +16,15 @@ function Footer() {
 
   return (
     <footer className="border-border/50 bg-card mt-16 w-full border-t">
-      <div className="mx-auto w-full max-w-2xl px-4 py-10">
-        {/* Two-column grid */}
-        <div className="mb-8 grid grid-cols-2 gap-8">
+      <div className="mx-auto w-full max-w-2xl px-6 py-10 sm:px-4">
+        {/* Horizontal flex layout */}
+        <div className="mb-8 flex flex-row justify-between gap-4 px-2 sm:grid sm:grid-cols-2 sm:gap-8">
           {/* Navigate */}
           <div>
             <p className="text-muted-foreground mb-3 text-[10px] font-semibold tracking-widest uppercase">
               Navigate
             </p>
-            <ul className="flex flex-row gap-2">
+            <ul className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:gap-4">
               {FOOTER_NAV_LINKS.map((link) => (
                 <li key={link.href}>
                   <Link
@@ -39,7 +43,7 @@ function Footer() {
             <p className="text-muted-foreground mb-3 text-[10px] font-semibold tracking-widest uppercase">
               Connect
             </p>
-            <ul className="flex flex-row gap-2">
+            <ul className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:gap-4">
               {/* GitHub */}
               <li>
                 <a
@@ -50,10 +54,7 @@ function Footer() {
                   className="text-muted-foreground hover:text-foreground text-sm transition-colors"
                 >
                   <div className="flex items-center gap-2">
-                    <div className="size-4 shrink-0">
-                      <GithubLight className="size-full dark:hidden" />
-                      <GithubDark className="hidden size-full dark:block" />
-                    </div>
+                    <GithubLogo className="size-4 shrink-0" />
                     GitHub
                   </div>
                 </a>
@@ -69,7 +70,7 @@ function Footer() {
                   className="text-muted-foreground hover:text-foreground text-sm transition-colors"
                 >
                   <div className="flex items-center gap-2">
-                    <Linkedin className="size-4 shrink-0" />
+                    <LinkedinLogo className="size-4 shrink-0" />
                     LinkedIn
                   </div>
                 </a>
@@ -85,7 +86,7 @@ function Footer() {
                   className="text-muted-foreground hover:text-foreground text-sm transition-colors"
                 >
                   <div className="flex items-center gap-2">
-                    <Twitter className="size-4 shrink-0" />
+                    <TwitterLogo className="size-4 shrink-0" />
                     Twitter
                   </div>
                 </a>
@@ -101,8 +102,22 @@ function Footer() {
                   className="text-muted-foreground hover:text-foreground text-sm transition-colors"
                 >
                   <div className="flex items-center gap-2">
-                    <InstagramIcon className="size-4 shrink-0" />
+                    <InstagramLogo className="size-4 shrink-0" />
                     Instagram
+                  </div>
+                </a>
+              </li>
+
+              {/* Email */}
+              <li>
+                <a
+                  href="mailto:chavdasharad77@gmail.com"
+                  aria-label="Email"
+                  className="text-muted-foreground hover:text-foreground text-sm transition-colors"
+                >
+                  <div className="flex items-center gap-2">
+                    <Envelope className="size-4 shrink-0" />
+                    Email
                   </div>
                 </a>
               </li>

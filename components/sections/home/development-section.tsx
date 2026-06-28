@@ -1,32 +1,8 @@
-import { FadeIn } from "@/components/animations/fade-in";
-import { ArrowUpRight, Monitor, Settings, Terminal } from "lucide-react";
+"use client";
 
-const devItems = [
-  {
-    id: "setup",
-    title: "Setup",
-    description: "VSCode / Cursor configuration, extensions, and editor workflow.",
-    icon: <Settings className="size-4" />,
-    href: "#",
-    comingSoon: true,
-  },
-  {
-    id: "terminal",
-    title: "Terminal",
-    description: "Shell config, aliases, Zsh plugins, and prompt setup I use daily.",
-    icon: <Terminal className="size-4" />,
-    href: "#",
-    comingSoon: true,
-  },
-  {
-    id: "gears",
-    title: "Gears",
-    description: "Hardware, peripherals, and tools that power my development environment.",
-    icon: <Monitor className="size-4" />,
-    href: "#",
-    comingSoon: true,
-  },
-];
+import { FadeIn } from "@/components/animations/fade-in";
+import { ArrowUpRight } from "@phosphor-icons/react";
+import { devItems } from "@/data/development";
 
 function DevelopmentSection() {
   return (

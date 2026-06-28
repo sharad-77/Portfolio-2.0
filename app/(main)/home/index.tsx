@@ -5,11 +5,12 @@ import {
   HeroSection,
   ProjectsSection,
   QuoteSection,
-} from "@/app/(main)/home/sections";
+  SkillsSection,
+} from "@/components/sections/home";
 
 function Home() {
   return (
-    <div className="flex flex-col gap-10">
+    <div className="flex flex-col gap-10 py-2 sm:py-8">
       <FadeIn>
         <section id="home">
           <HeroSection />
@@ -18,6 +19,7 @@ function Home() {
 
       <ExperienceSection />
       <ProjectsSection />
+      <SkillsSection />
       <DevelopmentSection />
       <QuoteSection />
     </div>

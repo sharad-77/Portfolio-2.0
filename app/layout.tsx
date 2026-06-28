@@ -1,6 +1,8 @@
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "@/hooks/theme-context";
 import { cn } from "@/lib/utils";
+import { Agentation } from "agentation";
+import { SITE_CONFIG } from "@/config/site";
 import type { Metadata } from "next";
 import { Geist_Mono, Hanken_Grotesk } from "next/font/google";
 import "./globals.css";
@@ -19,36 +21,34 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Chavda Sharad — Backend Engineer",
-    template: "%s — Chavda Sharad",
+    default: SITE_CONFIG.title,
+    template: `%s — ${SITE_CONFIG.name}`,
   },
-  description:
-    "Software Engineer Trainee at BitNet Infotech. I build high-performance backend systems, microservices architectures, and distributed platforms.",
+  description: SITE_CONFIG.description,
   keywords: [
-    "Chavda Sharad",
-    "backend engineer",
-    "microservices",
-    "distributed systems",
-    "Go",
-    "Kafka",
-    "Kubernetes",
-    "BitNet Infotech",
+    SITE_CONFIG.name,
+    "full-stack developer",
+    "software engineer",
+    "React",
+    "Next.js",
+    "Node.js",
+    "PostgreSQL",
+    "AWS",
+    "Monorepo",
   ],
-  authors: [{ name: "Chavda Sharad", url: "https://github.com/sharad-77" }],
-  creator: "Chavda Sharad",
+  authors: [{ name: SITE_CONFIG.name, url: SITE_CONFIG.github }],
+  creator: SITE_CONFIG.name,
   openGraph: {
     type: "website",
     locale: "en_US",
-    title: "Chavda Sharad — Backend Engineer",
-    description:
-      "Software Engineer Trainee at BitNet Infotech. Building high-performance backend systems and distributed platforms.",
-    siteName: "Chavda Sharad",
+    title: SITE_CONFIG.title,
+    description: SITE_CONFIG.description,
+    siteName: SITE_CONFIG.name,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Chavda Sharad — Backend Engineer",
-    description:
-      "Software Engineer Trainee at BitNet Infotech. Building high-performance backend systems and distributed platforms.",
+    title: SITE_CONFIG.title,
+    description: SITE_CONFIG.description,
     creator: "@sharadchavda",
   },
   robots: {
@@ -68,7 +68,6 @@ export default function RootLayout({
       suppressHydrationWarning
       data-scroll-behavior="smooth"
       className={cn(
-        "h-full",
         "scroll-smooth",
         "antialiased",
         "font-sans",
@@ -95,8 +94,9 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body suppressHydrationWarning className="flex min-h-full flex-col items-center">
+      <body suppressHydrationWarning className="flex min-h-[100dvh] flex-col items-center">
         <ThemeProvider>
+          {process.env.NODE_ENV === "development" && <Agentation />}
           <TooltipProvider>{children}</TooltipProvider>
         </ThemeProvider>
       </body>

@@ -14,17 +14,19 @@ function WorkEntry({ experience, isLast }: WorkEntryProps) {
     <FadeIn>
       <article className={cn("py-8", !isLast && "border-border/50 border-b")}>
         {/* Header row */}
-        <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between">
-          <div className="flex flex-col gap-1">
+        <div className="flex-rowitems-start flex justify-between gap-1">
+          <div className="flex flex-col sm:gap-1">
             <div className="flex flex-wrap items-center gap-2">
               <h2 className="text-foreground text-base font-semibold">{experience.company}</h2>
-              {experience.isCurrent && <StatusBadge />}
+              {experience.isCurrent && <StatusBadge size="responsive" className="mt-1.5" />}
             </div>
             <p className="text-muted-foreground text-sm">{experience.role}</p>
           </div>
           <div className="mt-1 flex shrink-0 flex-col sm:mt-0 sm:items-end sm:text-right">
-            <span className="text-muted-foreground font-mono text-xs">{experience.periodFull}</span>
-            <span className="text-muted-foreground/60 font-mono text-xs">
+            <span className="text-muted-foreground font-mono text-[9px]">
+              {experience.periodFull}
+            </span>
+            <span className="text-muted-foreground/60 font-mono text-[9px]">
               {experience.location}
             </span>
           </div>
