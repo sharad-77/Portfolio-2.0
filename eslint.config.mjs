@@ -5,10 +5,12 @@ import prettierConfig from "eslint-config-prettier";
 import prettierPlugin from "eslint-plugin-prettier";
 
 const eslintConfig = defineConfig([
+  globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts"]),
+
   ...nextVitals,
   ...nextTs,
-
   prettierConfig,
+
   {
     plugins: {
       prettier: prettierPlugin,
@@ -17,8 +19,6 @@ const eslintConfig = defineConfig([
       "prettier/prettier": "warn",
     },
   },
-
-  globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts"]),
 ]);
 
 export default eslintConfig;
